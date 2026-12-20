@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>题库工作台 · 927 鱼类增养殖学</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --ink:#12262b; --ink2:#3c5459; --mute:#6b7f83;
+  --paper:#f6f2ea; --card:#fffdf8; --line:#e2dacb;
+  --sea:#0f5c63; --sea2:#12867f; --sand:#c8a24a;
+  --ok:#2c7a5a; --bad:#a8432f;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:15px; line-height:1.75;
+  background-image:radial-gradient(circle at 12% 8%,rgba(15,92,99,.06),transparent 42%),radial-gradient(circle at 88% 2%,rgba(200,162,74,.10),transparent 38%);
+}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}
+.kicker{font-size:12px;letter-spacing:.22em;color:var(--sea);text-transform:uppercase;font-weight:700}
+h1{font-family:"Noto Serif SC",serif;font-size:34px;line-height:1.25;margin:6px 0 6px;font-weight:700;letter-spacing:.02em}
+h1 span{color:var(--sea2)}
+.sub{color:var(--ink2);max-width:760px;font-size:14px}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--mute)}
+.stats b{color:var(--ink);font-size:20px;font-family:"Noto Serif SC",serif;margin-right:4px;font-weight:600}
+.bar{flex:1 1 220px;height:6px;background:#e8e0d2;border-radius:99px;overflow:hidden;align-self:center;min-width:160px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sea),var(--sea2));width:0;transition:width .35s ease}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+select,button{font-family:inherit;font-size:13px}
+select{padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink2);outline:none}
+button{padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer;transition:.18s}
+button:hover{border-color:var(--sea2);color:var(--sea)}
+button.primary{background:var(--sea);border-color:var(--sea);color:#fff}
+button.primary:hover{background:var(--sea2);color:#fff}
+button.ghost{background:transparent}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px;box-shadow:0 1px 2px rgba(18,38,43,.04)}
+.card.wrong{border-left:3px solid var(--bad)}
+.card.known{border-left:3px solid var(--ok)}
+.top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.tag{font-size:11px;letter-spacing:.06em;color:var(--sea);background:rgba(15,92,99,.08);border-radius:6px;padding:2px 8px;font-weight:600}
+.tag.u{color:var(--ink2);background:rgba(60,84,89,.07);font-weight:500;letter-spacing:0}
+.q{font-size:16px;line-height:1.8;font-weight:500}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:#fff;transition:.15s}
+.opt:hover{border-color:var(--sea2)}
+.opt.sel{border-color:var(--sea);background:rgba(15,92,99,.05)}
+.opt.right{border-color:var(--ok);background:rgba(44,122,90,.08)}
+.opt.wrongpick{border-color:var(--bad);background:rgba(168,67,47,.08)}
+.opt em{font-style:normal;font-weight:700;color:var(--sea);min-width:16px}
+.ans{display:none;margin-top:14px;border-top:1px dashed var(--line);padding-top:14px}
+.ans.show{display:block}
+.ans h4{margin:0 0 8px;font-size:13px;color:var(--sea);font-family:"Noto Serif SC",serif;letter-spacing:.04em}
+.ans li{margin:6px 0;color:var(--ink2);font-size:14.5px}
+.ans ul{margin:0;padding-left:20px}
+.ans .note{color:var(--mute);font-size:13.5px;margin-top:8px}
+.acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.acts .sp{flex:1}
+.small{font-size:12.5px;padding:6px 11px}
+.hint{color:var(--mute);font-size:12.5px}
+.empty{padding:60px 20px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px;background:rgba(255,253,248,.6)}
+footer{margin-top:34px;color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:640px){
+  .wrap{padding:20px 14px 60px}
+  h1{font-size:26px}
+  .q{font-size:15.5px}
+  .card{padding:15px 16px}
+}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .controls,.acts,footer,.bar{display:none!important}
+  .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid;page-break-inside:avoid}
+  .ans{display:block!important;border-top:1px solid #ddd}
+  .ans li{color:#222}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">927 鱼类增养殖学 · 期末背诵</div>
+    <h1>题库<span>工作台</span></h1>
+    <div class="sub">按《鱼类增养殖学期末背诵手册》整理：48 道背诵题（附考点答案）＋ 15 道课堂选择题（附解析）。答案取自课件与手册原文，可直接照背。</div>
+    <div class="stats">
+      <div><b id="stTotal">0</b>题</div>
+      <div><b id="stKnown">0</b>已掌握</div>
+      <div><b id="stWrong">0</b>错题</div>
+      <div class="bar"><i id="stBar"></i></div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <select id="fUnit"></select>
+    <select id="fType">
+      <option value="all">全部题型</option>
+      <option value="recite">背诵题</option>
+      <option value="choice">选择题</option>
+    </select>
+    <select id="fState">
+      <option value="all">全部状态</option>
+      <option value="wrong">只看错题</option>
+      <option value="unknown">只看未掌握</option>
+    </select>
+    <button id="btnShuffle" class="ghost">随机 10 题</button>
+    <button id="btnReset" class="ghost">重置顺序</button>
+    <button id="btnPrint" class="primary">打印本页</button>
+  </div>
+  <div id="list"></div>
+  <footer>题目与答案取自《鱼类增养殖学期末背诵手册》，手册内容源自课程课件。勾选状态保存在本机浏览器，换设备不同步。</footer>
+</div>
+
+<script>
+const DATA = {"items": [{"id": "Q01", "type": "recite", "k": 9, "unit": "知识单元六　鱼类的人工繁殖", "q": "卵巢分几期？每一期的名称、颜色和判据各是什么？", "title": "卵巢的分期（Ⅰ—Ⅵ期）"}, {"id": "Q02", "type": "recite", "k": 9, "unit": "知识单元六　鱼类的人工繁殖", "q": "Ⅳ期卵巢的生长成熟标志是什么？", "title": "卵巢的分期（Ⅰ—Ⅵ期）"}, {"id": "Q03", "type": "recite", "k": 9, "unit": "知识单元六　鱼类的人工繁殖", "q": "为什么说四大家鱼必须注射催情药物才能取得第Ⅴ期卵巢？", "title": "卵巢的分期（Ⅰ—Ⅵ期）"}, {"id": "Q04", "type": "recite", "k": 1, "unit": "知识单元一　绪论", "q": "什么是养殖？什么是增殖？两者最根本的区别在哪里？", "title": "养殖与增殖"}, {"id": "Q05", "type": "recite", "k": 10, "unit": "知识单元六　鱼类的人工繁殖", "q": "精巢分几期？哪一期挤不出精液、哪一期能挤出精液？", "title": "精巢的分期（Ⅰ—Ⅵ期）"}, {"id": "Q06", "type": "recite", "k": 10, "unit": "知识单元六　鱼类的人工繁殖", "q": "性成熟雄性家鱼以哪一期精巢越冬？", "title": "精巢的分期（Ⅰ—Ⅵ期）"}, {"id": "Q07", "type": "recite", "k": 2, "unit": "知识单元一　绪论", "q": "鱼类增养殖业、鱼类增养殖学、鱼类增养殖技术三者如何区分？", "title": "三个基本概念"}, {"id": "Q08", "type": "recite", "k": 11, "unit": "知识单元六　鱼类的人工繁殖", "q": "卵子发生经过哪三个时期？小生长期和大生长期各有什么特征？", "title": "卵子的发生与成熟"}, {"id": "Q09", "type": "recite", "k": 11, "unit": "知识单元六　鱼类的人工繁殖", "q": "生长成熟与生理成熟有何区别？", "title": "卵子的发生与成熟"}, {"id": "Q10", "type": "recite", "k": 3, "unit": "知识单元一　绪论", "q": "常规鱼类养殖的四个基本阶段是什么？", "title": "常规鱼类养殖的 4 个基本阶段"}, {"id": "Q11", "type": "recite", "k": 12, "unit": "知识单元六　鱼类的人工繁殖", "q": "什么是性周期？四大家鱼卵巢的周期性变化如何？", "title": "性腺的成熟过程"}, {"id": "Q12", "type": "recite", "k": 12, "unit": "知识单元六　鱼类的人工繁殖", "q": "精巢排精后回复到哪一期？与卵巢有何不同？", "title": "性腺的成熟过程"}, {"id": "Q13", "type": "recite", "k": 4, "unit": "知识单元一　绪论", "q": "四大家鱼人工繁殖技术的突破有什么意义？建国后突破了哪四项关键技术？", "title": "我国鱼类增养殖的特色与发展趋势"}, {"id": "Q14", "type": "recite", "k": 4, "unit": "知识单元一　绪论", "q": "我国的养捕之比由多少变为多少？长江禁渔从何时起、禁多少年？", "title": "我国鱼类增养殖的特色与发展趋势"}, {"id": "Q15", "type": "recite", "k": 13, "unit": "知识单元六　鱼类的人工繁殖", "q": "绝对怀卵量、相对怀卵量、成熟系数如何定义？", "title": "繁殖力"}, {"id": "Q16", "type": "recite", "k": 13, "unit": "知识单元六　鱼类的人工繁殖", "q": "四大家鱼人工繁殖条件下的产卵量一般是多少？", "title": "繁殖力"}, {"id": "Q17", "type": "recite", "k": 5, "unit": "知识单元二　主要养殖鱼类生物学", "q": "养殖鱼类的选择标准有哪八条？各举一例。", "title": "养殖鱼类的选择标准（八条）"}, {"id": "Q18", "type": "recite", "k": 14, "unit": "知识单元六　鱼类的人工繁殖", "q": "什么是亲鱼？什么是亲鱼培育？", "title": "亲鱼与亲鱼培育"}, {"id": "Q19", "type": "recite", "k": 6, "unit": "知识单元二　主要养殖鱼类生物学", "q": "按水温、按盐度各把鱼类分为哪几类？洄游有哪两种分法？", "title": "鱼类按水温、盐度的分类"}, {"id": "Q20", "type": "recite", "k": 15, "unit": "知识单元六　鱼类的人工繁殖", "q": "亲鱼种质选择的国家标准有哪些？后备亲鱼引进数量有何要求？", "title": "亲鱼的选择"}, {"id": "Q21", "type": "recite", "k": 15, "unit": "知识单元六　鱼类的人工繁殖", "q": "性成熟与体重、年龄的关系如何？南北方向有何差异？", "title": "亲鱼的选择"}, {"id": "Q22", "type": "recite", "k": 15, "unit": "知识单元六　鱼类的人工繁殖", "q": "什么是肥满度？青草鲢鳙的肥满度各是多少？", "title": "亲鱼的选择"}, {"id": "Q23", "type": "recite", "k": 15, "unit": "知识单元六　鱼类的人工繁殖", "q": "草青鱼与鲢鳙的雌雄鉴别依据分别是什么？", "title": "亲鱼的选择"}, {"id": "Q24", "type": "recite", "k": 7, "unit": "知识单元二　主要养殖鱼类生物学", "q": "鱼类食性分哪四类？食性变化有哪三种原因？", "title": "鱼类食性的四种类型"}, {"id": "Q25", "type": "recite", "k": 16, "unit": "知识单元六　鱼类的人工繁殖", "q": "亲鱼培育池对位置、面积、水深、底质有何要求？", "title": "亲鱼培育池的条件"}, {"id": "Q26", "type": "recite", "k": 8, "unit": "知识单元二　主要养殖鱼类生物学", "q": "鱼卵分哪三类？粘性卵与漂流性卵各有什么特点？", "title": "鱼卵类型与产卵类型"}, {"id": "Q27", "type": "recite", "k": 17, "unit": "知识单元六　鱼类的人工繁殖", "q": "鲢鳙亲鱼的培育方式、放养密度和雌雄比例如何？", "title": "鲢、鳙亲鱼的培育"}, {"id": "Q28", "type": "recite", "k": 17, "unit": "知识单元六　鱼类的人工繁殖", "q": "鲢鳙亲鱼池水质管理和施肥的宗旨与措施是什么？", "title": "鲢、鳙亲鱼的培育"}, {"id": "Q29", "type": "recite", "k": 18, "unit": "知识单元六　鱼类的人工繁殖", "q": "四种催产剂的名称、作用部位和机制分别是什么？", "title": "四种催产剂"}, {"id": "Q30", "type": "recite", "k": 18, "unit": "知识单元六　鱼类的人工繁殖", "q": "HCG 与 LRH-A 在抗药性和温度敏感性上有何差别？", "title": "四种催产剂"}, {"id": "Q31", "type": "recite", "k": 19, "unit": "知识单元六　鱼类的人工繁殖", "q": "催情剂的使用原则是什么？二次注射的剂量比是多少？", "title": "催情剂的注射"}, {"id": "Q32", "type": "recite", "k": 19, "unit": "知识单元六　鱼类的人工繁殖", "q": "鲢鳙与草鱼使用 LRH-A 的剂量各是多少？", "title": "催情剂的注射"}, {"id": "Q33", "type": "recite", "k": 20, "unit": "知识单元六　鱼类的人工繁殖", "q": "什么是效应时间？影响效应时间的因素有哪些？", "title": "效应时间"}, {"id": "Q34", "type": "recite", "k": 21, "unit": "知识单元六　鱼类的人工繁殖", "q": "人工授精有哪三种方法？各如何操作？", "title": "产卵受精"}, {"id": "Q35", "type": "recite", "k": 21, "unit": "知识单元六　鱼类的人工繁殖", "q": "产后亲鱼如何护理？", "title": "产卵受精"}, {"id": "Q36", "type": "recite", "k": 26, "unit": "知识单元七　鱼苗鱼种培育", "q": "鱼苗培育、鱼种饲养、乌仔、夏花、冬花、秋花、春花的定义", "title": "鱼苗鱼种有关概念"}, {"id": "Q37", "type": "recite", "k": 28, "unit": "知识单元七　鱼苗鱼种培育", "q": "生石灰干法清塘如何操作？用量多少？", "title": "彻底清塘"}, {"id": "Q38", "type": "recite", "k": 30, "unit": "知识单元七　鱼苗鱼种培育", "q": "鱼种阶段的混养原则是什么？", "title": "混养原则"}, {"id": "Q39", "type": "recite", "k": 31, "unit": "知识单元七　鱼苗鱼种培育", "q": "以鲢、鳙、草鱼、团头鲂为主的四种搭配比例各是多少？", "title": "种类搭配举例 （四个比例必背）"}, {"id": "Q40", "type": "recite", "k": 22, "unit": "知识单元六　鱼类的人工繁殖", "q": "家鱼卵子有什么特点？刚出膜的鱼苗有哪些形态特征？", "title": "家鱼孵化的特点与“睏花”"}, {"id": "Q41", "type": "recite", "k": 22, "unit": "知识单元六　鱼类的人工繁殖", "q": "什么是“睏花”？从睏花到能主动摄食大约需要多长时间？", "title": "家鱼孵化的特点与“睏花”"}, {"id": "Q42", "type": "recite", "k": 23, "unit": "知识单元六　鱼类的人工繁殖", "q": "影响孵化的环境因素有哪六项？各自的临界数值是多少？", "title": "影响孵化的环境因素（6 项）"}, {"id": "Q43", "type": "recite", "k": 24, "unit": "知识单元六　鱼类的人工繁殖", "q": "孵化管理中如何调节水流？", "title": "孵化管理三环节"}, {"id": "Q44", "type": "recite", "k": 24, "unit": "知识单元六　鱼类的人工繁殖", "q": "什么是提前脱膜？原因是什么？如何防止？", "title": "孵化管理三环节"}, {"id": "Q45", "type": "recite", "k": 33, "unit": "知识单元八　鱼类的养殖", "q": "什么是稻渔综合种养？稻鱼共生理论的依据是什么？", "title": "稻渔综合种养的定义"}, {"id": "Q46", "type": "recite", "k": 34, "unit": "知识单元八　鱼类的养殖", "q": "稻田养鱼的田块要满足哪五个条件？", "title": "平田式稻虾模式"}, {"id": "Q47", "type": "recite", "k": 34, "unit": "知识单元八　鱼类的养殖", "q": "平田式稻虾模式的埂高、放种虾量、产量和收入各是多少？", "title": "平田式稻虾模式"}, {"id": "Q48", "type": "recite", "k": 34, "unit": "知识单元八　鱼类的养殖", "q": "料台上“虾多料多”“虾多料少”“虾少料多”“虾少料少”各反映什么投喂状况？", "title": "平田式稻虾模式"}, {"id": "C01", "type": "choice", "k": 14, "unit": "知识单元六　第二节　亲鱼的培育", "q": "四大家鱼的　　　　卵巢终生只出现一次。", "options": ["Ⅱ期", "Ⅲ期", "Ⅰ期", "Ⅳ期"], "answer": [2], "note": "四大家鱼卵巢的Ⅰ期终生只出现一次，产过卵的鱼无此期。", "title": "亲鱼与亲鱼培育"}, {"id": "C02", "type": "choice", "k": 15, "unit": "知识单元六　第二节　亲鱼的培育", "q": "Ⅲ期精巢可由　　　期精巢自然退化或由　　　期精巢排精后回复。", "options": ["Ⅳ期", "Ⅵ期", "Ⅴ期", "上述答案都对"], "answer": [1, 2], "note": "精巢排精后回复到Ⅲ期，由Ⅵ期退化或Ⅴ期排精后回复。", "title": "亲鱼的选择"}, {"id": "C03", "type": "choice", "k": 15, "unit": "知识单元六　第二节　亲鱼的培育", "q": "亲鱼雌雄性别的鉴别依据是性腺发育的　　　　和　　　　。", "options": ["外观特征", "副性征", "年龄", "体重"], "answer": [0, 1], "note": "雌雄鉴别依据是性腺发育的外观特征和副性征。", "title": "亲鱼的选择"}, {"id": "C04", "type": "choice", "k": 17, "unit": "知识单元六　第二节　亲鱼的培育", "q": "春季和产前培育决定卵子的　　　　。", "options": ["数量", "质量", "数量和质量", "无影响"], "answer": [1], "note": "春季强化培育决定卵子的质量。", "title": "鲢、鳙亲鱼的培育"}, {"id": "C05", "type": "choice", "k": 17, "unit": "知识单元六　第二节　亲鱼的培育", "q": "鲢鳙亲鱼春季培育的方法是：", "options": ["大水小肥", "大水大肥", "大水不肥", "小水大肥"], "answer": [3], "note": "鲢鳙亲鱼春季培育采用小水大肥。", "title": "鲢、鳙亲鱼的培育"}, {"id": "C06", "type": "choice", "k": 26, "unit": "知识单元七　第二节　鱼苗培育", "q": "从鱼苗养到鱼种合理的放养密度为　　　　万尾。", "options": ["8-15", "15-20", "5-8", "5-10"], "answer": [0], "note": "鱼苗养到鱼种，合理放养密度为 8—15 万尾。", "title": "鱼苗鱼种有关概念"}, {"id": "C07", "type": "choice", "k": 28, "unit": "知识单元七　第二节　鱼苗培育", "q": "老塘且淤泥较厚的池塘清塘药物首选：", "options": ["茶粕", "生石灰", "漂白粉", "以上都可"], "answer": [1], "note": "淤泥厚的老塘首选生石灰清塘，可改良底质。", "title": "彻底清塘"}, {"id": "C08", "type": "choice", "k": 26, "unit": "知识单元七　第二节　鱼苗培育", "q": "肥水是指饵料生物的：", "options": ["大小适口", "数量充足", "种类", "名称"], "answer": [0, 1], "note": "肥水指饵料生物大小适口、数量充足。", "title": "鱼苗鱼种有关概念"}, {"id": "C09", "type": "choice", "k": 29, "unit": "知识单元七　第二节　鱼苗培育", "q": "鱼苗下塘时需调节温差，保证氧气袋的水温与池水温度差别不超过：", "options": ["3℃", "5℃", "2℃", "无要求"], "answer": [2], "note": "温差不超过 2℃。", "title": "鱼苗下塘注意事项"}, {"id": "C10", "type": "choice", "k": 29, "unit": "知识单元七　第二节　鱼苗培育", "q": "池塘轮虫的高峰期是指水体有大量的滤食性的：", "options": ["晶囊轮虫", "盘镜轮虫", "聚花轮虫", "臂尾轮虫"], "answer": [0, 3], "note": "课件同时以绿色标出晶囊轮虫与臂尾轮虫，此处照录。", "title": "鱼苗下塘注意事项"}, {"id": "C11", "type": "choice", "k": 30, "unit": "知识单元七　第三节　鱼种饲养", "q": "夏花锻炼宜选择：", "options": ["晴天中午", "阴雨天", "晴天上午", "晴天下午"], "answer": [2], "note": "夏花锻炼宜选晴天上午。", "title": "混养原则"}, {"id": "C12", "type": "choice", "k": 30, "unit": "知识单元七　第三节　鱼种饲养", "q": "同一批水花放养到夏花锻炼时，草青鱼要比鲢鳙鱼：", "options": ["早", "晚", "时间一致", "没规律可循"], "answer": [1], "note": "草青鱼比鲢鳙鱼晚。", "title": "混养原则"}, {"id": "C13", "type": "choice", "k": 30, "unit": "知识单元七　第三节　鱼种饲养", "q": "夏花出塘前锻炼的作用有：", "options": ["强身健体", "促进分泌粘液和排出粪便", "估计成活率", "便于管理"], "answer": [0, 1, 2], "note": "锻炼可强身健体、促进分泌粘液排出粪便、估计成活率。", "title": "混养原则"}, {"id": "C14", "type": "choice", "k": 30, "unit": "知识单元七　第三节　鱼种饲养", "q": "鱼种培育阶段，以鳙为主的池塘一般不搭配：", "options": ["团头鲂", "鲫", "鲢", "草鱼"], "answer": [2], "note": "以鳙为主的池塘一般不搭配鲢。", "title": "混养原则"}, {"id": "C15", "type": "choice", "k": 30, "unit": "知识单元七　第三节　鱼种饲养", "q": "“三看”是指看：", "options": ["鱼情", "水情", "天情", "投饵"], "answer": [0, 1, 2], "note": "三看即看鱼情、水情、天情。", "title": "混养原则"}], "kd": {"1": {"title": "养殖与增殖", "points": ["养殖：在人工控制的水域，通过对渔业对象进行投饵、施肥或仅利用天然饵料等方法，达到提高渔业产量的目的。", "增殖：在天然水域采用恢复、维持和增加等人为措施，促进渔业对象自然繁育、生长，补充群体数量，达到保护和扩大渔业生产的目的。", "一句话区分：养殖在“人工控制的水域”，增殖在“天然水域”，两者的手段都是人为措施，目的都是提高（保护、扩大）渔业生产。"]}, "2": {"title": "三个基本概念", "points": ["鱼类增养殖业：在网箱、池塘、水泥池进行鱼类增养殖生产，同时应具备投入、产出、产品进入市场和具有经济社会效益四方面的条件。", "鱼类增养殖学：研究鱼类增殖与养殖的学科，主要研究鱼类的生物学与生态学；是研究海水、淡水经济鱼类的生物学特点及其与养殖水域生态环境关系的科学。", "鱼类增养殖技术：一门研究海淡水鱼类增殖与养殖的专业技术。与增养殖学不同的是，它根据生产上的需要有针对性地讲述相关的应用技术、操作技能和应用技术原理，更具专业性、实用性和可操作性。"]}, "3": {"title": "常规鱼类养殖的 4 个基本阶段", "points": ["Ⅰ 鱼类人工繁殖取得鱼苗", "Ⅱ 鱼苗经过数十天至数月培育成鱼种", "Ⅲ 鱼种经过数月或经 1—2 年养成成鱼", "Ⅳ 食用鱼经挑选培育成供繁殖用的亲鱼", "鱼类养殖包括的方式：池塘养鱼、河道养鱼、滩涂湿地养鱼、港湾养鱼、网箱养鱼、工厂化养鱼、稻田养鱼、湖库养鱼。其中池塘养殖是鱼类增养殖的主要组成，只有池塘养鱼完整地包括上述四个生产阶段；河道、湖泊、水库养鱼和港养往往由池塘供应鱼种，养成食用鱼。", "鱼类增殖包括的方式：天然水域自然增殖、天然水域（江河、湖泊、水库、海湾与海域等）鱼种人工放流增殖、天然水域养殖环境保护。"]}, "4": {"title": "我国鱼类增养殖的特色与发展趋势", "points": ["（一）四大家鱼人工繁殖技术突破的意义：改变了我国几千年来完全依靠捕捞天然鱼苗发展渔业的被动局面。", "（二）建国后不久突破的四项关键技术：①“四大家鱼”人工繁殖技术的突破；②鱼苗培育上正确采取“肥水下塘、适当稀养、施肥和投饵相配合”；③池塘养鱼总结出“水、种、饵、混、密、轮、防、管”八字精养法；④湖泊、水库、河道养殖以及人工饵料及鱼病防治技术等方面也获得相应进步。", "（三）主要数据：水产品总产量由 1980 年的 449.7 万吨上升到 2021 年的 6690.29 万吨；水产养殖产量由 134.6 万吨上升到 2020 年的 5394.41 万吨；养捕之比由 30:70 变为 80.6:19.4。2021 年水产品人均占有量 47.36kg，是世界人均的 2.3 倍；渔民人均纯收入由 1978 年的 93 元增加到 2021 年的 23442.13 元；水产品出口额自 2002 年起连续位居全球第一。", "（四）我国鱼类增养殖的特色（4 条）：①主要养殖水产途径：国营、集体、个体并进，全面发展；②选择具有实用性品种：发展当地优势品种，开发土著种，引进优良品种；③充分利用当地资源；④多品种养鱼。", "（五）发展趋势（4 条）：①生物技术研究（分子生物学、遗传学和免疫学）；②可持续发展措施（通过水环境保护、水产资源增殖、保持水生生物多样性）；③鱼类营养和饲料研究（加速生长、缩短周期、提高品质）；④健康养殖技术研究。", "（六）长江禁渔：2021 年 1 月 1 日 0 时起，长江禁渔 10 年。"]}, "5": {"title": "养殖鱼类的选择标准（八条）", "points": ["我国被选择作为养殖鱼类已达 80 多种，但真正被广泛养殖的仅 20 多种。选择标准共八条：", "【表】序号 ｜ 标准 ｜ 举例 ;; 第一 ｜ 市场 ｜ — ;; 第二 ｜ 品质 ｜ “哪种鱼好？” ;; 第三 ｜ 生长 ｜ 鳜鱼、罗非鱼 ;; 第四 ｜ 食物链 ｜ 草鱼、鲢 ;; 第五 ｜ 食性 ｜ 家鱼 ;; 第六 ｜ 苗种 ｜ 家鱼 ;; 第七 ｜ 习性 ｜ 家鱼 ;; 第八 ｜ 群体性 ｜ 家鱼（生态互补）"]}, "6": {"title": "鱼类按水温、盐度的分类", "points": ["按水温分四类：①热带鱼类（对水温要求高，适宜在较高水温中生活）；②温水性鱼类（要求在温带水域中生活）；③冷水性鱼类（要求在较低水温条件下才能正常生活）；④冷温性鱼类（水温适应能力介于温水性鱼类和冷水性鱼类之间）。", "按盐度分四类：①海水鱼类（只适应生活于盐度较高的水域）；②淡水鱼类（只能适应极低的盐度）；③洄游性鱼类（对盐度的适应有阶段性）；④河口性鱼类，又称咸淡水鱼类（适应于河口咸淡水水域，如鲻鱼）。", "洄游的两种分法：按生理需求分产卵洄游（生殖洄游）、索饵洄游和越冬洄游（季节性洄游）；按鱼类所处生态环境分海洋鱼类的洄游（小黄鱼）、溯河性鱼类的洄游（大马哈鱼）、降海性鱼类的洄游（鳗鲡）和淡水鱼类的洄游（青鱼、草鱼、鲢、鳙、鲤）4 种。", "半洄游鱼类：不同淡水水体之间的移动或江河上下游之间的移动称作半洄游鱼类；青鱼、草鱼、鲢、鳙、鲤实际上就属于半洄游性鱼类。"]}, "7": {"title": "鱼类食性的四种类型", "points": ["食性指成鱼的食物组成。鱼苗阶段食性都相似，仔鱼开始分化，稚鱼期食性差异明显，幼鱼阶段食性往往接近成鱼。", "①滤食性鱼类：如鲢、鳙、匙吻鲟。口一般较大，鳃耙细长密集，作用好比一个浮游生物筛网，用来滤取水中的浮游生物。", "②草食性鱼类；③杂食性鱼类；④肉食性鱼类。", "食性变化的三种原因：①食性在不同发育阶段（或年龄）产生变化；②食性的季节变化；③栖息场所不同引起的食性变化。此外还需掌握食性的稳定性和可塑性、鱼类的摄食量两个概念。"]}, "8": {"title": "鱼卵类型与产卵类型", "points": ["鱼卵按生态特点和比重分三类：", "①沉性卵：卵子比水重，产出后沉在水底，卵粒一般较大；淡水鱼类多产沉性卵，海水鱼类却不多。按有无粘性又分：无粘性或弱粘性卵（如鲟鳇鱼类、鳅科鱼类，粒粒分离）；粘性卵（卵膜外层遇水后具粘性或长有粘丝，产后附着于水草、石块等产卵基质上，如鲤、鲫、鳊、鲴）。", "②浮性卵：卵子比水轻，产出后漂浮于水层中；卵粒一般较小，内含油球，一般无色透明，自由漂浮在水体上层。海水鱼的卵多属浮性卵，淡水鱼类产浮性卵的不多。", "③漂流性卵：又称半浮性卵。", "产卵类型：按季节分春夏季产卵类型、秋冬季产卵类型；按批次分一批产卵类型、分批产卵类型（麦穗、团头鲂）。", "繁殖方式：鱼类一般雌雄异体，少数种类有雌雄同体现象；黄鳝、剑尾鱼、石斑鱼等尚有性逆转现象（黄鳝从胚胎到第一次性成熟都是雌性，以后逐渐过渡到雄性）。繁殖方式分卵生、卵胎生、胎生。"]}, "9": {"title": "卵巢的分期（Ⅰ—Ⅵ期）", "points": ["按“能否辨雌雄—能否辨卵粒—卵粒能否分离”三个台阶记，六期逐级递进。", "【表】期 ｜ 名称 ｜ 形态、颜色与判据 ;; Ⅰ ｜ 卵原细胞的繁殖期 ｜ 细线状，灰白色，半透明，紧贴鳔两侧上方的体腔膜；肉眼不能分辨雌雄；家鱼秋花、春花鱼种属此期；终生只出现一次，产过卵的鱼无此期 ;; Ⅱ ｜ 小生长期卵巢 ｜ 能分辨雌雄；扁平半透明、肉白色；肉眼不能分辨卵粒；体重 0.1—1kg 的家鱼属此期；由Ⅴ期产卵后或Ⅵ期退化形成，不会再回到Ⅰ期 ;; Ⅲ ｜ 大生长期前期 ｜ 体积增大，卵巢膜出现黑色素，血管密布；灰色或灰褐色（鲢、鳙）、黄色（鲤、鲫）、淡黄乳白色（黑鲷）；肉眼可见卵粒，但不能分离；四大家鱼雌鱼以Ⅲ期越冬 ;; Ⅳ ｜ 大生长期后期 ｜ 中囊状，占腹腔一半以上；卵黄充满、粒粒饱满、已能分离；青灰或灰绿色（四大家鱼）、橙黄色（鲤、鲫）、淡橘黄色（黑鲷、鲻）、黄略带绿色（鲶）；分Ⅳ初（核居中）、Ⅳ中（核稍偏位）、Ⅳ末（核移向动物极）；生长成熟的标志＝卵核偏位＋卵黄颗粒充满卵球 ;; Ⅴ ｜ 成熟期或减数分裂期 ｜ 卵巢松软不再长大；卵从卵泡中游离，卵粒透明、粒粒分离，进入卵巢腔（排卵），处于流动状态；轻压腹部有卵粒从生殖孔流出，此时卵粒在等待受精 ;; Ⅵ ｜ 退化期 ｜ 产后不久或退化吸收的卵巢；有过分成熟而未被排出的卵粒；表面血管萎缩充血、呈紫红色，卵巢松软，体积缩小", "补充必背：Ⅳ期到Ⅴ期时间很短，仅十几个小时，需要一定生理生态条件——脑垂体分泌促性腺激素（或人工注射促性腺激素、鱼类脑垂体），外部还要有适宜水温、水流和雄鱼。四大家鱼只有注射催情药物后才能取得第Ⅴ期卵巢，否则发育到Ⅳ期末为止，然后退化。"]}, "10": {"title": "精巢的分期（Ⅰ—Ⅵ期）", "points": ["【表】期 ｜ 形态与判据 ;; Ⅰ ｜ 细线状，肉色，透明；肉眼不能分辨雌雄；终生只出现一次；春片鱼种的性腺处于此期 ;; Ⅱ ｜ 细带状，白色，半透明；肉眼已能分辨雌雄；精原细胞不断有丝分裂、数量增多；家鱼宽 3—4mm，海鳗 3—7mm；2 龄四大家鱼处于此期，终生只出现一次 ;; Ⅲ ｜ 筷子粗细，淡红色，表面略有弹性；挤不出精液；第一次性成熟期内 2—3 龄四大家鱼处于此阶段，由Ⅱ期发育而来；性成熟后可由Ⅵ期自然退化或由Ⅴ期排精后回复 ;; Ⅳ ｜ 乳白色，表面有皱纹并有明显血管分布；早期挤不出精液；性成熟雄性家鱼以Ⅳ期精巢越冬 ;; Ⅴ ｜ 乳白色，丰满，充分成熟；早期精子数量少，晚期精细小管内充满浓密精子；轻压腹部有精液流出；繁殖季节达到此期 ;; Ⅵ ｜ 排精后萎缩呈细带状；精细小管内只剩精原细胞或少数初级精母细胞；挤不出精液"]}, "11": {"title": "卵子的发生与成熟", "points": ["卵子的发生经过三个时期：卵原细胞的繁殖期、卵原细胞的生长期、卵原细胞的成熟期。", "1、增殖期：卵原细胞反复有丝分裂，数目不断增加；若干次分裂后停止分裂、开始长大，向初期卵母细胞过渡。此时期为Ⅰ期卵巢。", "2、生长期：分小生长期和大生长期，该期生殖细胞称卵母细胞。", "①小生长期：以成熟分裂前期的核变化和染色体配对，至真正的核仁出现及卵细胞质增加为特征，无卵黄积累，又称“无卵黄期”，此期为Ⅱ期卵巢。", "②大生长期：最大特征是卵黄的积累，卵黄逐渐充满细胞质；前期为Ⅲ期卵巢，后期为Ⅳ期卵巢。", "3、成熟期：包括生长成熟和生理成熟。", "生长成熟：初级卵母细胞经大生长期结束后体积不再增大，卵核发生成熟变化，主要特征是细胞核极化、核膜溶解。", "生理成熟：在促性腺激素作用下进行两次成熟分裂，第一次放出第一极体，次级卵母细胞进行第二次成熟分裂并停留在分裂中期等待受精。", "Ⅳ期末 → 减二分裂中期（Ⅴ期）。"]}, "12": {"title": "性腺的成熟过程", "points": ["性周期：鱼类的性腺成熟随季节变化而呈规律性周期变化的现象；鱼类在未成熟之前没有性周期。", "1、卵巢发育的周期性变化：四大家鱼性成熟前卵巢只能发育到Ⅱ期，无周期性变化；达到性成熟年龄后，冬季由Ⅱ期发育到Ⅲ期，开春后进入Ⅳ期，5—6 月间经人工催产可达成熟和产卵。", "2、精巢发育的周期性变化：与卵巢一样，只有性成熟以后才出现性周期；雄鱼性成熟年龄一般比雌鱼早一年；精巢排精后回复到Ⅲ期，这点与卵巢不同。"]}, "13": {"title": "繁殖力", "points": ["繁殖力：鱼类繁殖的能力，受性成熟年龄、性周期、怀卵量、产卵量及鱼苗成活率等因素影响；性成熟早、怀卵量大、产卵量大的鱼繁殖力强。", "（1）绝对怀卵量：亲鱼卵巢中的怀卵数。", "（2）相对怀卵量：绝对怀卵量与体重之比，即相对怀卵量＝绝对怀卵量/体重（g）。", "（3）成熟系数（GSI）：卵巢重与体重之比。", "2、产卵量：四大家鱼在人工繁殖条件下一般为5—10 万粒/kg；鲮鱼卵径小，平均产卵量稍高。", "第二节 主要养殖鱼类亲鱼的培育"]}, "14": {"title": "亲鱼与亲鱼培育", "points": ["亲鱼：指已达到性成熟并能用于人工繁殖的种鱼。", "亲鱼培育：整个亲鱼的培育过程都应围绕创造一切有利条件，使亲鱼性腺向成熟方面发展。"]}, "15": {"title": "亲鱼的选择", "points": ["（一）种质选择：严格执行国家种质标准（判别可参考鱼体比例性状），草鱼 GB 17715—1999、青鱼 GB 17716—1999、鲢 GB 17717—1999、鳙 GB 17718—1999；坚持从国家原种场引进后备亲鱼或鱼种，每种、每批后备亲鱼不少于 200 尾，鱼种不少于 1000 尾。", "（二）性成熟年龄和体重：性成熟不受体重影响，主要受年龄制约；已达性成熟年龄的前提下体重越重越好；体重影响生产性能；同种鱼南北方差异大，南方性成熟早、个体小，北方成熟迟、个体大；一般雄鱼较雌鱼早成熟 1 年。", "（三）体质选择：体质健壮、行动活泼、无病、无伤；第一次性成熟不能用作产卵亲鱼，年龄不宜过大。", "肥满度：反映鱼类肥瘦程度和生长情况的指标，体重与体长立方的比值，单位 g/cm³；青、草、鲢、鳙分别为 2.17±0.31、1.96±0.22、2.18±0.24、2.12±0.36。", "（四）雌雄鉴别：依据是性腺发育的外观特征和副性征。", "草、青鱼：雄性胸鳍、鳃盖和鳞片上形成“追星”，手摸有轻微粗糙感。", "鲢、鳙：雄鱼胸鳍鳍条背面特别是第一鳍条有锥形表皮角质化突起，手摸刺手，雌鱼无；雄鱼鳞片上也有明显追星，手触粗糙，雌鱼手触滑腻。", "繁殖季节：成熟较好的雌鱼腹部明显比雄鱼膨大；雄鱼腹部小，有时可挤出精液。"]}, "16": {"title": "亲鱼培育池的条件", "points": ["【表】项目 ｜ 要求 ;; 位置 ｜ 靠近水源，水质良好，注排水方便；环境开阔向阳；交通便利；亲鱼培育池、产卵池和孵化场所的位置应靠近 ;; 面积 ｜ 3～5 亩，长方形 ;; 水深 ｜ 1.5～2.0m ;; 底质 ｜ 池底平坦、便于捕捞；保水性好；鲢、鳙鱼池壤土稍带淤泥；草鱼、青鱼池沙壤土；鲮鱼池沙壤土稍有淤泥"]}, "17": {"title": "鲢、鳙亲鱼的培育", "points": ["（一）培育方式：单养或混养；鲢可搭配草鱼和鳙，鳙不可搭配鲢；可搭配少量后备亲鱼或肉食性鱼类；搭配鱼类总重不超过主养鱼总重的 10%。", "（二）放养密度和雌雄比例：一般 150～200kg/亩；雌雄比例以 1:1.5 为好；主养鲢鱼池塘每亩放 16—20 尾（10—15kg/尾），另搭配鳙亲鱼 2—4 尾、草鱼亲鱼 2—4 尾（10kg/尾）；主养鳙鱼池塘每亩放 10—20 尾（10—15kg/尾），另搭配草鱼亲鱼 2—4 尾（10kg/尾）。", "（三）水质管理和施肥", "宗旨：产后补偿体力消耗重恢复；秋冬正常培育重脂肪积累；春季强化培育促进性腺发育、防缺氧。", "措施：产后看水少施肥，秋季正常施肥，冬季施足肥料，春季精料和肥料相结合并经常冲水。", "肥水原则：“少施、勤施，看水施肥”；一般每月施有机肥 750—1000kg，冬季或产前可适当补充精饲料。", "第三节 主要养殖鱼类催情产卵"]}, "18": {"title": "四种催产剂", "points": ["【表】名称 ｜ 来源与性质 ｜ 作用部位与机制 ｜ 特点 ;; 绒毛膜促性腺激素 HCG ｜ 从人尿中提炼的蛋白质激素 ｜ 直接作用于性腺：诱导排卵；促进性腺发育、促使雌雄性激素产生 ｜ 对温度反应敏感；分子量大，反复使用易产生抗药性 ;; 鱼类脑垂体 PG ｜ 直接从鱼类取得，有效成分为促性腺激素 GtH（糖蛋白，分子量约 30000） ｜ 直接作用于性腺：促使性腺发育；促进性腺成熟、排卵、产卵或排精；控制性腺分泌性激素 ｜ 反复使用也易产生抗药性；对温度变化敏感性较低 ;; 促黄体素释放激素类似物 LRH-A ｜ 人工合成的九肽激素，分子量 1167 ｜ 靶器官是脑垂体：由脑垂体按自身性腺发育情况合成、释放适度 GtH，再作用于性腺 ｜ 分子量小，反复使用不产生抗药性；对温度敏感性较低；不易造成难产，价格便宜、操作简便、催产效果提高、亲鱼死亡率下降 ;; 马来酸地欧酮 DOM ｜ 多巴胺抑制剂 ｜ 抑制或消除 GRIH 对下丘脑 GnRH 的影响，增强脑垂体 GtH 分泌，促使性腺发育成熟 ｜ 生产上不单独使用，主要与 LRH-A 混合使用以增加活性", "一句话记：HCG、PG 直接打性腺；LRH-A 打脑垂体；DOM 是解除抑制、让脑垂体多分泌。"]}, "19": {"title": "催情剂的注射", "points": ["1、剂量灵活掌握：催产早期和晚期剂量可适当偏高，催产中期适当偏低；温度较低或亲鱼成熟较差时剂量可适当偏高，反之适当降低。", "2、使用原则：单一有效就不混合；一次有效就不打第二针；雄鱼剂量减半。", "3、二次注射剂量比：第一次占总剂量的 10%。", "4、类似物（LRH-A、LRH-A2、LRH-A3）的剂量：使用对象为鲢、鳙、草鱼、青鱼、鲮等；鲢、鳙单一使用 LRH-A 10μg/kg，二次注射效果更好；草鱼单一使用 LRH-A 5～10μg/kg，一次注射，效果很好。", "5、注射液的配制：每尾亲鱼注射 2～3ml 为度，根据鱼体大小增减。", "6、注射方法：体腔注射法、肌肉注射法。"]}, "20": {"title": "效应时间", "points": ["定义：亲鱼注射催情剂之后（末次注射）到开始发情产卵所需要的时间。", "影响因素（5 条，逐条背）", "① 催产剂：脑垂体＜HCG＜LRH-A。", "② 水温：水温每升高或降低 1℃，效应时间缩短或延长 1—2h（HCG、PG）、2—3h（LRH-A）。", "③ 注射次数：两次注射比一次注射效应时间短；二次注射 LRH-A 随针距延长，效应时间缩短。", "④ 鱼的种类：草鱼＜鲢＜鳙＜青鱼。", "⑤ 性腺发育：性腺发育好者短，差者长。"]}, "21": {"title": "产卵受精", "points": ["（一）自然产卵受精：经注射催情剂后，发情达到高峰时，雄鱼头顶雌鱼腹部，使雌鱼侧卧水面，腹部和尾部激烈收缩运动，卵球一涌而出，同时雄鱼紧贴雌鱼腹部排精。", "（二）人工授精三法", "干法：擦干鱼体和容器水分，在容器中挤入卵子和精液，充分搅拌 1～2min；加入清水搅拌 1～2min，静置 1min，倒去污水；重复用清水洗卵 2～3 次，即可移入孵化器中孵化。", "半干法：先将精液挤出或用吸管吸出，用 0.5% 生理盐水稀释，然后倒在卵上，按干法授精方法进行。", "湿法：将精卵挤在盛有清水的盆中，然后再按干法人工授精方法操作。", "（三）自然受精与人工授精的比较：自然受精操作简便、省工省力，亲鱼损伤小，所需设备简单，但受精率较低，产卵时间长，卵子不易集中收集；人工授精受精率高，可人为控制产卵时间和卵量，卵粒便于集中孵化，但操作繁琐、费工，亲鱼易受伤，所需器具较多。", "（四）鱼卵质量鉴别：优质卵卵粒饱满、大小均匀，色泽鲜明（青灰色或橙黄色），吸水膨胀快，卵膜坚韧有弹性，镜检胚体发育正常；劣质卵卵粒大小不均、色泽暗淡，吸水膨胀慢，卵膜薄软易破，卵粒粘连，胚体畸形或发育停滞。", "（五）产后亲鱼的护理：亲鱼放入水质清新的池塘里充分休息，并精养细喂，使其迅速恢复体质；有外伤的亲鱼用高锰酸钾溶液药浴。", "第四节　主要养殖鱼类孵化"]}, "22": {"title": "家鱼孵化的特点与“睏花”", "points": ["家鱼的卵子属半浮性，受精吸水后卵膜迅速膨胀、晶莹饱满，直径 5—6mm 左右；鱼卵在静水中沉底，稍有流水即漂浮于水中。因此敞水性产卵类型，其卵子的孵化需要充足的溶氧和一定的流水。", "在最适水温时，通常 20—25h 就出膜。刚出膜的鱼苗：无胸鳍（不能保持平衡）、无膘（不能上下浮沉）、眼睛无色素（不能感光）、肠道未通（还不能摄食）、全身无鳞，只能像孑孓一样作抛石式扭动，对不良环境的适应能力最差，是家鱼一生中最薄弱的阶段，生产上群众称其为“睏花”。", "从“睏花”到鳔充气、能主动摄食大约还需要 3—3.5d 才能独立生活。所以孵化阶段除胚胎阶段外，还必须包括胚后发育阶段，直至鱼苗能独立生活为止，即包括鱼苗下塘前的整个过程。"]}, "23": {"title": "影响孵化的环境因素（6 项）", "points": ["【表】因素 ｜ 要点与数据 ;; ①温度 ｜ 适宜温度 25℃±3℃，最适 26℃±1℃；低于 18℃或高于 30℃会引起胚胎发育停滞或不健全，即使有少量孵化，畸形怪胎较多，多半在发育中途夭折 ;; ②溶氧量 ｜ 胚胎发育不同阶段耗氧率不同；胚胎尾芽出现后耗氧量骤增，为早期的 2 倍多；到仔鱼期（孵化后 68h）耗氧量达最高峰，为早期的 10 倍多 ;; ③水质 ｜ 必须是未被污染的清新水质，pH 7.5—8.5；孵化用水应过滤，防止敌害生物及污物流入；偏酸或过于偏碱性的水必须经过处理后才可用来孵化鱼苗 ;; ④敌害生物 ｜ 小鱼、蝌蚪、小虾、桡足类等对鱼卵和鱼苗都有严重危害；特别是剑水蚤，一旦出现必须用 90% 的晶体敌百虫（0.1g/m³ 水）杀灭 ;; ⑤光线 ｜ 鱼类胚胎发育对光的反应具有遗传因素，光线对不同生态类群影响不同；浮性卵所需光照强度比沉性卵强一些。黄鳝受精卵在 500—1500lx 范围时孵化率较高，出膜时间与强度呈负相关，但不能超过 1500lx，否则孵化率下降 ;; ⑥盐度 ｜ 对胚胎的影响因鱼的种类而异，且与鱼的生态习性密切相关；盐度过高或过低都不利于孵化（主要针对海水鱼类）"]}, "24": {"title": "孵化管理三环节", "points": ["孵化器种类：孵化桶、孵化环道、孵化槽。管理抓住三件事：调节水流、洗刷滤水设备、防止提前脱膜。", "（一）调节水流：根据孵化进程调节水流。脱膜前流速适中；胚胎发育早期流量不应过大，微悬浮即可；达到眼点期后流量加大，使受精卵悬浮运动增强。脱膜时流速减慢；脱膜后流速应加大；当鱼苗能水平游泳时，水流可适当减小。记作：适中—减慢—加大—减小。", "（二）洗刷滤水设备：为减轻洗刷工作量，可停水脱膜促进卵膜溶解——当出现 2/5 或 1/2 的胚胎脱膜时，将进水阀门关闭，等 15—20min 再打开阀门；或用 100—150mg/L 的蛋白酶，使卵膜在 10—20min 溶解完，并不影响孵化率。", "（三）防止提前脱膜：提前脱膜指胚胎在尾芽期以后、出膜期以前，卵膜出现皱褶或瘪塌、大量脱膜，又称卵膜早破。出膜期的特点：肌节 40—42，耳囊下有四块鳃板，头部弯向腹面。提前脱膜会增加畸形、降低孵化率，严重时大批死亡。", "原因：主要是亲鱼性腺发育不正常，卵膜质量差。", "防止方法：药物用高锰酸钾加固卵膜，浓度使孵化水呈 5—10mg/L。"]}, "26": {"title": "鱼苗鱼种有关概念", "points": ["【表】名词 ｜ 定义 ;; 鱼苗培育 ｜ 鱼苗经 18～22d 培养，养成 3cm 左右的稚鱼，此时正值夏季，故通称夏花（火片、寸片） ;; 鱼种饲养 ｜ 夏花再经 3～5 个月饲养，养成 8～20cm 长的鱼种，此时正值冬季，故通称冬花（冬片）；北方鱼种秋季出塘称秋花（秋片），经越冬后称春花（春片） ;; 乌仔 ｜ 鱼苗经 10～15d 饲养，养成 1.5～2.0cm 的稚鱼 ;; 仔口鱼种 ｜ 1 龄鱼种（冬花或秋花）"]}, "28": {"title": "彻底清塘", "points": ["彻底清塘包括池塘整修和药物清塘两部分。", "（一）彻底清塘的优点：①杀灭野杂鱼、蛙卵、蝌蚪、水生昆虫等敌害生物，以及细菌、寄生虫等病原体；②改良底质，生石灰可中和淤泥中的有机酸、提高池水 pH、促进有机质分解，释放氮、磷等营养盐；③提高池水肥度，促进浮游生物繁殖，为鱼苗提供天然饵料；④加固池埂、平整池底，改善池塘环境，便于拉网操作。", "（二）常用清塘药物", "生石灰清塘：①干法——将池水排至 5—10cm 深，用生石灰 75—115g/m²，加水溶化不待冷却就全池泼洒；第二天用铁耙耙动塘泥，使石灰浆与塘泥充分混合。②湿法。", "茶粕（饼）清塘：优点、缺点、方法、用量四项；原理类同“为什么可以清塘”的提问。", "漂白粉清塘：用量、方法两项。", "三种药物均要能回答“为什么可以清塘”。", "（三）药物的选用：根据当地药源和池塘条件。", "（四）药害消失的鉴别方法：①看时间，生石灰清塘一般 7—10 天药力消失，水温高时可缩短，漂白粉清塘约 4—5 天；②看水色，池水转肥、透明度降低，浮游生物大量出现；③试水，用桶盛池水放入几尾鱼苗，经 12—24 小时无死亡即可放苗；④测水质，pH 降至正常范围后再放鱼。"]}, "29": {"title": "鱼苗下塘注意事项", "points": ["鱼苗下塘注意事项：①药力消失后下塘，清塘药物药力消失后方可放苗；②肥水下塘，下塘时池水正值轮虫繁殖高峰期，保证开口饵料充足；③温差不超过 2℃，运输袋内水温与池水温差过大时，先放袋调温再放苗；④饱食下塘，下塘前喂熟蛋黄水，使鱼苗饱食后下塘；⑤晴天上午下塘，避开中午高温和阴雨天气，放苗时动作轻缓，在上风口慢慢放苗。", "第三节 鱼种饲养"]}, "30": {"title": "混养原则", "points": ["混养 2—3 种，并遵循四条：", "（1）以一种鱼为主，其他鱼为辅。", "（2）彼此争食较少，且相互有利。", "（3）以鲢为主的池塘混养鳙鱼控制在 20% 以下；以鳙为主的池塘则不搭配鲢。", "（4）青鱼、草鱼鱼种阶段不混养；鲮鱼、鲢绝少搭配混养。"]}, "31": {"title": "种类搭配举例 （四个比例必背）", "points": ["【表】主养鱼 ｜ 搭配比例 ;; 以鲢为主 ｜ 鲢 65%、鳙 5%、草鱼 30% ;; 以鳙为主 ｜ 鳙 70%、团头鲂 30% ;; 以草鱼为主 ｜ 草鱼 65%、鲢 30%、鳙 5% ;; 以团头鲂为主 ｜ 团头鲂 65%、鲢 30%、鳙 5%"]}, "33": {"title": "稻渔综合种养的定义", "points": ["稻渔综合种养：一种通过稻田工程化改造构建稻渔共作轮作系统的生态循环农业模式，利用水稻与鱼、虾、蟹等水生动物共生互利的生态效应，实现水稻稳产、水产品新增、化肥农药减量及经济效益提升。其是淡水渔业的重要组成部分。", "其余内容只需记住标题：①稻鱼共生理论；②物种共生原理（水稻与水产动物互利共生）；③稻渔综合种养的发展历程与内涵；④稻渔种养的面积与产量。"]}, "34": {"title": "平田式稻虾模式", "points": ["平田式稻虾模式：埂高于田面 50—80cm，不挖沟或开挖 1—2 条浅边沟，在稻田对角设置进排水口，设置过滤和防逃设施。该模式以投放种虾为主，一般每亩投放种虾 7—10 公斤，可实现小龙虾产量 100—150 公斤/亩，销售收入 3000 元/亩左右。", "其余内容只需记住标题：①稻田养鱼的田块条件（水源充足、排注水方便、土质保水力强渗漏少、大水不淹天旱不涸、水质符合渔业用水标准）；②亲本虾投放时间（不超过 9 月底，尽量 6—8 月）；③投喂与查料方法；④看料台与粪便判断投喂；⑤底层溶氧与水草管理；⑥疾病防治。"]}}};
+
+const S = {
+  unit: 'all', type: 'all', state: 'all',
+  order: null,
+  wrong: new Set(JSON.parse(localStorage.getItem('qbank_wrong') || '[]')),
+  known: new Set(JSON.parse(localStorage.getItem('qbank_known') || '[]'))
+};
+const save = () => {
+  localStorage.setItem('qbank_wrong', JSON.stringify([...S.wrong]));
+  localStorage.setItem('qbank_known', JSON.stringify([...S.known]));
+};
+
+/* 单元筛选 */
+const units = [...new Set(DATA.items.map(i => i.unit))];
+const selU = document.getElementById('fUnit');
+selU.innerHTML = '<option value="all">全部单元</option>' + units.map(u => `<option value="${u}">${u}</option>`).join('');
+
+function current() {
+  let arr = DATA.items.slice();
+  if (S.order) arr = S.order.map(i => DATA.items[i]);
+  if (S.unit !== 'all') arr = arr.filter(i => i.unit === S.unit);
+  if (S.type !== 'all') arr = arr.filter(i => i.type === S.type);
+  if (S.state === 'wrong') arr = arr.filter(i => S.wrong.has(i.id));
+  if (S.state === 'unknown') arr = arr.filter(i => !S.known.has(i.id));
+  return arr;
+}
+
+function esc(s){return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+
+function stats() {
+  document.getElementById('stTotal').textContent = DATA.items.length;
+  document.getElementById('stKnown').textContent = S.known.size;
+  document.getElementById('stWrong').textContent = S.wrong.size;
+  document.getElementById('stBar').style.width = (S.known.size / DATA.items.length * 100) + '%';
+}
+
+function render() {
+  stats();
+  const arr = current();
+  const box = document.getElementById('list');
+  if (!arr.length) { box.innerHTML = '<div class="empty">这个筛选条件下没有题目。</div>'; return; }
+  box.innerHTML = arr.map(item => {
+    const isW = S.wrong.has(item.id), isK = S.known.has(item.id);
+    const cls = 'card' + (isW ? ' wrong' : isK ? ' known' : '');
+    if (item.type === 'choice') {
+      return `<div class="${cls}" data-id="${item.id}">
+        <div class="top"><span class="tag">选择题</span><span class="tag u">考点 ${item.k} · ${esc(item.title)}</span></div>
+        <div class="q">${esc(item.q)}</div>
+        <div class="opts">${item.options.map((o, i) =>
+          `<div class="opt" data-i="${i}"><em>${'ABCD'[i]}.</em><span>${esc(o)}</span></div>`).join('')}</div>
+        <div class="ans"><h4>答案：${item.answer.map(i => 'ABCD'[i]).join('、')}</h4>
+          <p class="note">${esc(item.note)}</p>
+          <ul>${(DATA.kd[item.k].points||[]).map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>
+        <div class="acts"><button class="small ghost act-ans">看答案</button><span class="sp"></span>
+          <button class="small act-know">会了</button><button class="small ghost act-wrong">不会</button></div>
+      </div>`;
+    }
+    return `<div class="${cls}" data-id="${item.id}">
+      <div class="top"><span class="tag">背诵题</span><span class="tag u">考点 ${item.k} · ${esc(item.title)}</span></div>
+      <div class="q">${esc(item.q)}</div>
+      <div class="ans"><h4>${esc(item.title)}</h4>
+        <ul>${(DATA.kd[item.k].points||[]).map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>
+      <div class="acts"><button class="small ghost act-ans">看答案</button><span class="sp"></span>
+        <button class="small act-know">会了</button><button class="small ghost act-wrong">不会</button></div>
+    </div>`;
+  }).join('');
+}
+
+/* 事件委托 */
+document.getElementById('list').addEventListener('click', e => {
+  const card = e.target.closest('.card');
+  if (!card) return;
+  const item = DATA.items.find(i => i.id === card.dataset.id);
+  if (e.target.classList.contains('act-ans')) {
+    card.querySelector('.ans').classList.toggle('show');
+    e.target.textContent = card.querySelector('.ans').classList.contains('show') ? '收起答案' : '看答案';
+  } else if (e.target.classList.contains('act-know')) {
+    S.known.add(item.id); S.wrong.delete(item.id); save(); render();
+  } else if (e.target.classList.contains('act-wrong')) {
+    S.wrong.add(item.id); S.known.delete(item.id); save(); render();
+  } else if (e.target.classList.contains('opt')) {
+    const opts = [...card.querySelectorAll('.opt')];
+    const pick = Number(e.target.dataset.i);
+    const ok = item.answer.includes(pick);
+    opts.forEach(o => {
+      const i = Number(o.dataset.i);
+      if (item.answer.includes(i)) o.classList.add('right');
+      else if (i === pick) o.classList.add('wrongpick');
+    });
+    card.querySelector('.ans').classList.add('show');
+    if (ok) { S.known.add(item.id); S.wrong.delete(item.id); } else { S.wrong.add(item.id); }
+    save(); stats();
+  }
+});
+
+selU.onchange = e => { S.unit = e.target.value; render(); };
+document.getElementById('fType').onchange = e => { S.type = e.target.value; render(); };
+document.getElementById('fState').onchange = e => { S.state = e.target.value; render(); };
+document.getElementById('btnShuffle').onclick = () => {
+  const idx = DATA.items.map((_, i) => i);
+  for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  S.order = idx.slice(0, 10); S.state = 'all'; document.getElementById('fState').value = 'all'; render();
+};
+document.getElementById('btnReset').onclick = () => { S.order = null; render(); };
+document.getElementById('btnPrint').onclick = () => window.print();
+
+render();
+</script>
+</body>
+</html>
